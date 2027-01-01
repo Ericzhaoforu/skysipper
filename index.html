@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#081c2a">
+  <title>SkySipper: A Multidirectional Aerial Manipulator with a Deployable Continuum Arm</title>
+  <link rel="icon" href="skysipper.svg" type="image/svg+xml">
+  <meta name="description" content="SkySipper: A Multidirectional Aerial Manipulator with a Deployable Continuum Arm">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="player.js"></script>
+</head>
+<body id="top">
+<svg class="symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="play" viewBox="0 0 16 16"><path d="M3.7 2.4c0-.8.75-1.15 1.42-.77l9 5.6c.58.37.58 1.17 0 1.54l-9 5.6c-.67.38-1.42.03-1.42-.77z" fill="currentColor"/></symbol>
+  <symbol id="pause" viewBox="0 0 16 16"><path fill="currentColor" d="M3 2h3.6v12H3zm6.4 0H13v12H9.4z"/></symbol>
+</svg>
+<div class="topbar">
+<header class="container">
+  <a class="brand" href="#top" aria-label="SkySipper home">
+    <img src="skysipper.svg" width="70" height="54" alt="">
+  </a>
+  <button id="nav-toggle" type="button" aria-expanded="false" aria-controls="section-nav">
+    <span>Sections</span>
+    <svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 7h18M2 15h18"/><path d="M4 4l14 14M18 4L4 18"/></svg>
+  </button>
+  <nav id="section-nav" aria-label="Sections">
+    <a href="#abstract">Abstract</a>
+    <a href="#inspiration"><span class="nav-full">Biological </span>Inspiration</a>
+    <a href="#model"><span class="nav-full">Mechanical </span>Design</a>
+    <a href="#workspace">Workspace<span class="nav-full"> Analysis</span></a>
+    <a href="#videos">Experiments</a>
+    <a href="#compliance"><span class="nav-full">Contact and </span>Compliance</a>
+  </nav>
+</header>
+</div>
+<div id="hero" class="masthead">
+  <div id="design" class="paper-heading">
+    <h1 id="hero-title"><span>SkySipper<b>:</b></span> A Multidirectional Aerial Manipulator with a Deployable Continuum Arm</h1>
+    <div class="byline" role="group" aria-label="Authors"><span class="author"><span class="author-name">Jiayan Zhao</span><sup>1</sup></span> <span class="author"><span class="author-name">Yiren Zhang</span><sup>1</sup></span> <span class="author"><span class="author-name">Jiajun Qian</span><sup>2</sup></span> <span class="author"><span class="author-name">Dongjae Lee</span><sup>3</sup></span> <span class="author"><span class="author-name">Xinhang Xu</span><sup>4</sup></span> <span class="author"><span class="author-name">Muqing Cao</span><sup>5</sup></span> <span class="author"><span class="author-name">Shangke Lyu</span><sup>6</sup></span> <span class="author"><span class="author-name">Kun Cao</span><sup>1,2†</sup></span> <span class="author"><span class="author-name">Rongjie Kang</span><sup>7</sup></span> <span class="author"><span class="author-name">Lihua Xie</span><sup>4</sup></span> <span class="author"><span class="author-name">Yiguang Hong</span><sup>1,2</sup></span></div>
+    <details class="affiliations">
+      <summary>
+        <span class="affiliation-toggle">Affiliations<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></span>
+        <span class="correspondence"><span aria-hidden="true">†</span> Corresponding author</span>
+      </summary>
+      <ol><li><sup>1</sup><span>College of Electronic and Information Engineering, Tongji University</span></li>
+<li><sup>2</sup><span>Shanghai Research Institute for Intelligent Autonomous Systems, Tongji University</span></li>
+<li><sup>3</sup><span>School of Mechanical Engineering, Kyung Hee University</span></li>
+<li><sup>4</sup><span>School of Electrical and Electronic Engineering, Nanyang Technological University</span></li>
+<li><sup>5</sup><span>Engineering Systems and Design Pillar, Singapore University of Technology and Design</span></li>
+<li><sup>6</sup><span>School of Robotics and Automation, Nanjing University</span></li>
+<li><sup>7</sup><span>School of Mechanical Engineering, Tianjin University</span></li></ol>
+    </details>
+  </div>
+  <div class="overview container">
+    <figure id="bending" class="teaser">
+      <img id="pose" fetchpriority="high" width="1086" height="554" src="media/53.webp" alt="CAD rendering of the three-segment arm curving upward between the front rotors.">
+      <figcaption>
+        <button id="pose-play" aria-pressed="false" type="button" aria-label="Animate arm bending" title="Play arm motion" aria-controls="pose">
+          <svg aria-hidden="true"><use href="#play"/></svg>
+        </button>
+        <label for="bend">Straight</label>
+        <input id="bend" type="range" min="0" max="16" step="1" value="16" data-frames="0,13,17,20,23,25,27,29,31,33,35,37,40,43,46,49,53" aria-label="Arm bend" aria-describedby="model-note">
+        <span>Curved</span>
+      </figcaption>
+      <p class="sr-only" id="model-note">The three arm segments bend while the exposed length and base pitch stay fixed.</p>
+    </figure>
+    <div class="quick-links">
+      <a data-start="pick" href="#pick"><svg aria-hidden="true"><use href="#play"/></svg>Fruit picking</a>
+      <a data-start="mount" href="#mount"><svg aria-hidden="true"><use href="#play"/></svg>Sensor installation</a>
+    </div>
+  </div>
+</div>
+<main>
+  <section id="abstract" aria-labelledby="abstract-title">
+    <div class="container block abstract-layout">
+      <div class="abstract-heading">
+        <h2 id="abstract-title">Abstract</h2>
+        <button type="button" id="copy-abstract" hidden aria-label="Copy abstract">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><path d="M3.5 13.5h-.25A1.75 1.75 0 0 1 1.5 11.75v-8.5c0-1 .75-1.75 1.75-1.75h8.5a1.75 1.75 0 0 1 1.75 1.75v.25"/></svg>
+          <span>Copy</span>
+        </button>
+        <span id="copy-result" class="sr-only" role="status"></span>
+      </div>
+      <div id="abstract-text">
+        <p>Aerial manipulation in complex environments requires a versatile workspace, with mechanical compliance offering additional benefits during physical interaction. Despite recent advances, the range of attainable end-effector poses remains constrained by the arm's kinematics and its integration with the airframe, while rigid contact may give rise to large interaction forces.</p>
+        <p>Here we present SkySipper, a hummingbird-inspired aerial manipulator that can vary its reach and approach direction independently of aircraft attitude. Mounted on a co-designed Y4 airframe, the inherently compliant continuum arm can extend and retract continuously. Through workspace analysis, we show that our design extends the reachable region toward the arm base and in both vertical directions. In flight tests, we demonstrate accurate and consistent end-effector trajectory tracking despite aircraft motion.</p>
+        <p>To assess the versatility of SkySipper, we conduct two challenging missions. Fruit picking and placement demonstrate how SkySipper combines aerial transport with manipulation at different distances and approach angles in a single flight. The installation and activation of a mock sensor highlight multidirectional dexterity and passive compliance in a confined space.</p>
+      </div>
+      <button type="button" id="abstract-toggle" hidden aria-expanded="false" aria-controls="abstract-text">
+        <span>Read more</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
+      </button>
+    </div>
+  </section>
+  <section id="inspiration" class="container block" aria-labelledby="inspiration-title">
+    <div class="section-title">
+      <h2 id="inspiration-title">Biological Inspiration</h2>
+      <p>Inspired by how hummingbirds feed while hovering, SkySipper can vary its approach direction and reach independently of aircraft attitude.</p>
+    </div>
+    <div class="bio-row" id="direction-row">
+      <div class="bio-copy">
+        <h3>Approach direction</h3>
+        <p>A hummingbird flexes its neck to align its bill with a flower. SkySipper uses a pitch joint at the base of the arm to aim the gripper.</p>
+        <fieldset class="approach-picker">
+          <legend class="sr-only">Approach direction</legend>
+          <label>
+        <input type="radio" name="approach" value="up" aria-controls="approach-up" checked>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22" stroke-dasharray="2 3" opacity=".55"/>
+          <g transform="rotate(32 19 12)"><path d="M4 12H17"/><circle cx="19" cy="12" r="2.6"/><circle cx="4" cy="12" r="1.2" fill="currentColor"/></g>
+        </svg>Upward</span>
+      </label>
+<label>
+        <input type="radio" name="approach" value="forward" aria-controls="approach-forward">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22" stroke-dasharray="2 3" opacity=".55"/>
+          <g transform="rotate(0 19 12)"><path d="M4 12H17"/><circle cx="19" cy="12" r="2.6"/><circle cx="4" cy="12" r="1.2" fill="currentColor"/></g>
+        </svg>Forward</span>
+      </label>
+<label>
+        <input type="radio" name="approach" value="down" aria-controls="approach-down">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22" stroke-dasharray="2 3" opacity=".55"/>
+          <g transform="rotate(-32 19 12)"><path d="M4 12H17"/><circle cx="19" cy="12" r="2.6"/><circle cx="4" cy="12" r="1.2" fill="currentColor"/></g>
+        </svg>Downward</span>
+      </label>
+        </fieldset>
+      </div>
+      <div class="comparisons" aria-live="polite" aria-atomic="true">
+        <div class="comparison bio-pair" id="approach-up" role="group" aria-label="Upward approach">
+        <figure class="bio-view">
+          <figcaption>Hummingbird</figcaption>
+          <img src="media/bird-up.jpg" width="942" height="657" alt="A ruby-throated hummingbird points its bill up into a hanging yellow flower.">
+        </figure>
+        <figure class="bio-view">
+          <figcaption>SkySipper</figcaption>
+          <img src="media/flight-up.jpg" width="942" height="588" alt="SkySipper hovers beside a tree with the gripper angled up toward a persimmon. The inset shows the gripper from the side.">
+        </figure>
+      </div>
+<div class="comparison bio-pair" id="approach-forward" role="group" aria-label="Forward approach">
+        <figure class="bio-view">
+          <figcaption>Hummingbird</figcaption>
+          <img src="media/bird-forward.jpg" width="942" height="657" alt="A hovering hummingbird points its bill nearly horizontally into a white flower.">
+        </figure>
+        <figure class="bio-view">
+          <figcaption>SkySipper</figcaption>
+          <img src="media/flight-forward.jpg" width="942" height="588" alt="The arm reaches forward toward fruit at roughly the height of the airframe. A close-up shows the tip.">
+        </figure>
+      </div>
+<div class="comparison bio-pair" id="approach-down" role="group" aria-label="Downward approach">
+        <figure class="bio-view">
+          <figcaption>Hummingbird</figcaption>
+          <img src="media/bird-down.jpg" width="942" height="657" alt="A hummingbird looks down at a yellow flower with its bill angled toward the petals.">
+        </figure>
+        <figure class="bio-view">
+          <figcaption>SkySipper</figcaption>
+          <img src="media/flight-down.jpg" width="942" height="588" alt="The gripper points down into branches below SkySipper. The inset shows the tip beside the fruit.">
+        </figure>
+      </div>
+      </div>
+    </div>
+    <div class="bio-row" id="reach-row">
+      <div class="bio-copy">
+        <h3 id="reach-title">Variable reach</h3>
+        <p>The tongue extends beyond the bill to collect nectar. SkySipper adjusts the gripper’s reach by uncoiling its arm from a drum.</p>
+        <div class="reach-control">
+          <span class="reach-track"><input type="range" min="0" max="5" step="1" value="5" id="reach-stage" aria-label="Compare tongue and arm extension" aria-describedby="reach-note" aria-controls="tongue-frame arm-frame"></span>
+          <div>
+            <button type="button" id="reach-short" aria-controls="reach-stage">Shorter</button>
+            <button type="button" id="reach-long" aria-controls="reach-stage">Longer</button>
+          </div>
+        </div>
+      </div>
+      <div class="bio-pair reach-pair" role="group" aria-labelledby="reach-title">
+        <figure class="bio-view">
+          <figcaption>Tongue extension</figcaption>
+          <div class="detail-image tongue-photo">
+            <img id="tongue-frame" src="media/tongue-5.webp" width="192" height="108" alt="The tongue extends left from the tip of the bill into the nectar reservoir.">
+            <span class="pointer nectar-label" aria-hidden="true">Reservoir</span>
+            <span class="pointer bill-label" aria-hidden="true">Bill</span>
+            <span class="pointer tongue-label" aria-hidden="true">Tongue</span>
+            <button type="button" class="reach-compare" aria-label="Compare shorter extension" aria-controls="reach-stage"></button>
+          </div>
+        </figure>
+        <figure class="bio-view">
+          <figcaption>Arm deployment</figcaption>
+          <div class="detail-image arm-photo">
+            <img id="arm-frame" src="media/arm-5.webp" width="960" height="540" alt="On the test bench the gripper extends to the left of the airframe, with most of the arm exposed.">
+            <span class="pointer drum-label" aria-hidden="true">Drum</span>
+            <span class="pointer gripper-label" aria-hidden="true">Gripper</span>
+            <button type="button" class="reach-compare" aria-label="Compare shorter extension" aria-controls="reach-stage"></button>
+          </div>
+        </figure>
+      </div>
+    </div>
+    <div class="bio-foot">
+      <p id="reach-note"><span class="compare-hint">Tap either close-up to compare short and long reach. </span>The two recordings differ in scale and timing.</p>
+      <details class="credits">
+        <summary>Image credits and references</summary>
+        <div class="credit-body">
+          <div>
+            <p>Ruby-throated hummingbirds · Cropped photographs from Wikimedia Commons</p>
+            <ul><li>Upward · <a href="https://commons.wikimedia.org/wiki/File:Ruby-throated_hummingbird_in_BBG_%2842809%29.jpg">Rhododendrites</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></li>
+<li>Forward · <a href="https://commons.wikimedia.org/wiki/File:Ruby-throated_Hummingbird_-_52117387298.jpg">Wildreturn</a> · <a href="https://creativecommons.org/licenses/by/2.0/" rel="license">CC BY 2.0</a></li>
+<li>Downward · <a href="https://commons.wikimedia.org/wiki/File:20250813_ruby_throated_hummingbird_pleasant_valley_PD204983.jpg">Paul Danese</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></li></ul>
+            <p>The approach images show separate SkySipper flights. The deployment images come from a bench test.</p>
+          </div>
+          <div>
+            <p>Anna’s hummingbird · Six cropped and annotated frames from <a href="https://doi.org/10.6084/m9.figshare.27861674.v1">Movie S1</a> by Alejandro Rico-Guevara, Diego Sustaita, Kristiina June Hurme, Jenny Elizabeth Hanna, Sunghwan Jung and Daniel Field (2024), <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. Recorded at 1,000 frames per second.</p>
+            <p>Feeding behavior · <a href="https://doi.org/10.1111/1365-2435.12024">Sapir and Dudley (2013)</a> on posture and <a href="https://doi.org/10.1098/rspb.2015.1014">Rico-Guevara et al. (2015)</a> on tongue extension.</p>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+  <section id="model" aria-labelledby="model-title">
+    <div class="container block">
+    <div class="section-title">
+      <h2 id="model-title">Mechanical Design</h2>
+      <p>The arm pivots through the 385 mm gap between the Y4’s front rotor disks. A drum allows continuous adjustment of arm length while tendons control the shape of the exposed segments.</p>
+    </div>
+    <div id="assembly" class="model-body">
+      <iframe title="SkySipper interactive 3D assembly" src="Aerial_DCR.html" allowfullscreen loading="lazy"></iframe>
+    </div>
+    <noscript>Enable JavaScript and WebGL 2 for the 3D model. The bench videos below show the mechanism.</noscript>
+    </div>
+  </section>
+  <section id="workspace" class="container block" aria-labelledby="workspace-title">
+    <div class="section-title"><h2 id="workspace-title">Workspace Analysis</h2></div>
+    <div class="workspace-grid">
+      <figure class="workspace-figure">
+        <img id="ws-image" src="media/workspace-d.png" alt="Arm-tip workspace with bending, deployment and base pitch." width="1344" height="1200" fetchpriority="low">
+        <figcaption>
+          <span><i></i>Bending only</span>
+          <span id="extra-key"><i></i>Added reach</span>
+        </figcaption>
+      </figure>
+      <div class="workspace-info">
+        <h3>Estimated workspace volume</h3>
+        <div class="measurement" aria-live="polite" aria-atomic="true">
+          <div><output id="ws-volume" for="ws-deploy ws-pitch">0.484</output> m³</div>
+          <span id="ws-gain">+293.3% vs. bending only</span>
+        </div>
+        <fieldset class="choices">
+          <legend class="sr-only">Motions in addition to arm bending</legend>
+          <label><input type="checkbox" id="ws-deploy" checked>Deployment <span id="ws-length">0–500 mm</span></label>
+          <label><input type="checkbox" id="ws-pitch" checked>Base pitch <span id="ws-angle">−90° to +90°</span></label>
+        </fieldset>
+        <p id="ws-detail">Deployment adds reach near the base. Pitch extends it above and below the aircraft.</p>
+        <details class="method">
+          <summary>How volume is estimated</summary>
+          <p>The kinematic model holds the airframe fixed. The baseline allows bending at a length of 500 mm and a pitch of 0°. For each setting, the model counts occupied 12 mm voxels after checking clearance from both front rotors. The cutaway at X<sub>A</sub> = 102 mm shows part of the full volume.</p>
+        </details>
+        <noscript><ul><li>Bending only · 0.123 m³</li><li>Bending and deployment · 0.155 m³</li><li>Bending and base pitch · 0.426 m³</li><li>All three motions · 0.484 m³</li></ul></noscript>
+      </div>
+    </div>
+    <script type="application/json" id="ws-data">[{"volume":0.123043968,"gain":0,"image":"media/workspace-a.png"},{"volume":0.154683648,"gain":25.714125,"image":"media/workspace-b.png"},{"volume":0.42609024,"gain":246.291043,"image":"media/workspace-c.png"},{"volume":0.48395232,"gain":293.316574,"image":"media/workspace-d.png"}]</script>
+  </section>
+  <section id="videos" aria-labelledby="videos-title">
+    <div class="container block">
+      <div class="section-title">
+        <h2 id="videos-title">Experiments</h2>
+      </div>
+      <section id="flights" class="video-group" aria-labelledby="flights-title">
+        <h3 id="flights-title">Teleoperated flights</h3>
+        <p class="conditions">Each video shows one indoor flight with external motion capture and a slack safety tether.</p>
+        <div class="columns"><article class="flight">
+        <div class="flight-title"><h4>Fruit picking and placement</h4><div class="steps" role="group" aria-label="Fruit picking and placement chapters"><button type="button" data-for="pick" data-time="8.00" aria-controls="pick"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#play"/></svg>Pick</button><button type="button" data-for="pick" data-time="23.00" aria-controls="pick"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#play"/></svg>Place</button></div></div>
+        <video id="pick" aria-label="Fruit picking and placement" aria-describedby="pick-description" playsinline controls muted preload="none" width="1280" height="720" poster="media/pick.jpg" src="media/pick.mp4"></video>
+        <p>The gripper picks a persimmon. The arm retracts for transport and extends downward to place the fruit in a basket.</p><p class="sr-only" id="pick-description">The aircraft approaches a tree. The gripper closes around a persimmon. The aircraft backs away, turns and carries the fruit to a basket, where the gripper opens.</p>
+      </article>
+<article class="flight">
+        <div class="flight-title"><h4>Sensor installation</h4><div class="steps" role="group" aria-label="Sensor installation chapters"><button type="button" data-for="mount" data-time="10.00" aria-controls="mount"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#play"/></svg>Mount</button><button type="button" data-for="mount" data-time="25.00" aria-controls="mount"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#play"/></svg>Press</button></div></div>
+        <video id="mount" aria-label="Sensor installation" aria-describedby="mount-description" playsinline controls muted preload="none" width="1280" height="720" poster="media/mount.jpg" src="media/mount.mp4"></video>
+        <p>The arm bends upward to mount a 21 g mock sensor under a plate, then straightens to press the switch. Three LEDs light up.</p><p class="sr-only" id="mount-description">Only the arm passes between the posts. It presses an LED module against the overhead plate, releases it, pulls back and pushes the switch. Three lights turn on.</p>
+      </article></div>
+      </section>
+      <section id="deployment" class="video-group experiment" aria-labelledby="deployment-title">
+        <div class="media">
+          <div id="deploy-view"><video id="deploy" aria-label="Arm extension" aria-describedby="deploy-description" playsinline controls muted preload="none" width="1280" height="720" poster="media/deploy.jpg" src="media/deploy.mp4"></video><p class="sr-only" id="deploy-description">The purple tip moves away from the airframe as the coiled arm extends across the test bench.</p></div>
+          <div id="retract-view"><video id="retract" aria-label="Arm retraction" aria-describedby="retract-description" playsinline controls muted preload="none" width="1280" height="720" poster="media/retract.jpg" src="media/retract.mp4"></video><p class="sr-only" id="retract-description">The tip moves toward the airframe as the drum draws the arm into its housing.</p></div>
+        </div>
+        <div class="evidence">
+          <h3 id="deployment-title">Arm deployment</h3>
+          <p>A motorized drum feeds the arm through a guide and winds it back into the housing. Each motion was recorded separately at the bench and plays at normal speed.</p>
+          <div class="steps bench-steps" role="group" aria-label="Play a bench recording">
+            <button type="button" id="play-deploy" aria-pressed="true" aria-controls="deploy-view"><svg aria-hidden="true"><use href="#play"/></svg>Extension</button>
+            <button type="button" id="play-retract" aria-pressed="false" aria-controls="retract-view"><svg aria-hidden="true"><use href="#play"/></svg>Retraction</button>
+          </div>
+        </div>
+      </section>
+      <section id="tracking" class="video-group experiment" aria-labelledby="tracking-title">
+        <div class="media">
+          <video id="tracking-video" aria-label="In-flight trajectory tracking" aria-describedby="tracking-description" playsinline controls muted preload="none" width="1280" height="720" poster="media/tracking.jpg" src="media/tracking.mp4"></video>
+          <div class="captions"><div class="steps" role="group" aria-label="In-flight trajectory tracking chapters"><button type="button" data-for="tracking-video" data-time="3.00" aria-controls="tracking-video"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#play"/></svg>Paths</button><button type="button" data-for="tracking-video" data-time="19.00" aria-controls="tracking-video"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#play"/></svg>Errors</button></div><span class="speeds">R 10× · A 12× · L 6×</span></div>
+          <p class="sr-only" id="tracking-description">Three separate flights are shown side by side. Each lower panel overlays 18 arm poses from the flight above it. The final chart compares tip errors on a fixed base and in flight.</p>
+        </div>
+        <div class="evidence">
+          <h3 id="tracking-title">In-flight tracking</h3>
+          <p>The tip traces R, A and L in separate flights. Each reference path is 50 cm high and 30 cm wide. The lower panels overlay 18 poses per flight.</p>
+          <table>
+            <caption>3D tip position RMSE (mm)</caption>
+            <thead><tr><th scope="col">Path</th><th scope="col">Fixed base</th><th scope="col">In flight</th></tr></thead>
+            <tbody><tr><th scope="row">R</th><td><strong>25.5</strong> <small>22.6–27.6</small></td><td><strong>40.3</strong> <small>40.3–48.9</small></td></tr><tr><th scope="row">A</th><td><strong>30.3</strong> <small>24.2–31.3</small></td><td><strong>46.0</strong> <small>42.0–48.1</small></td></tr><tr><th scope="row">L</th><td><strong>19.1</strong> <small>18.6–25.7</small></td><td><strong>43.1</strong> <small>41.3–48.6</small></td></tr></tbody>
+          </table>
+          <p class="notes">Median and range across three completed trials per path and condition.</p>
+        </div>
+      </section>
+    </div>
+  </section>
+  <section id="compliance" class="container block" aria-labelledby="compliance-title">
+    <div class="section-title">
+      <h2 id="compliance-title">Contact and Compliance</h2>
+      <p>The tip can stay in contact as the aircraft moves. These teleoperated trials cannot separate passive deflection from commanded bending.</p>
+    </div>
+    <div class="contact-gallery">
+      <div class="contact-stage">
+        <div id="contact-videos" aria-live="polite"><article class="contact">
+          <video id="twig" aria-label="Passing a twig" aria-describedby="twig-description" playsinline controls muted preload="none" width="960" height="540" poster="media/twig.jpg" src="media/twig.mp4"></video>
+          <h3>Passing a twig</h3>
+          <p>The tip stays near the upright twig while the aircraft moves. The middle of the arm bows and then straightens.</p><p class="sr-only" id="twig-description">A side view of the arm reaching down into a tree. The tip moves very little at first, while the middle of the arm bends. The arm straightens as it clears the twig.</p>
+        </article>
+<article class="contact">
+          <video id="fork" aria-label="Sliding along a fork" aria-describedby="fork-description" playsinline controls muted preload="none" width="960" height="540" poster="media/fork.jpg" src="media/fork.mp4"></video>
+          <h3>Sliding along a fork</h3>
+          <p>One open finger slides along the inside of the fork as the arm briefly bows and straightens.</p><p class="sr-only" id="fork-description">A side view shows the arm bowing slightly while the close-up shows an open gripper finger moving along the inside of a fork.</p>
+        </article>
+<article class="contact">
+          <video id="release" aria-label="Clearing the fork" aria-describedby="release-description" playsinline controls muted preload="none" width="960" height="540" poster="media/release.jpg" src="media/release.mp4"></video>
+          <h3>Clearing the fork</h3>
+          <p>The aircraft dips while the tip stays at the fork. The arm flexes as the gripper lifts clear.</p><p class="sr-only" id="release-description">The aircraft dips while the tip remains at a branch. The close-up shows the finger moving out of the fork as the arm lifts.</p>
+        </article>
+<article class="contact">
+          <video id="under" aria-label="Contact from below" aria-describedby="under-description" playsinline controls muted preload="none" width="960" height="540" poster="media/under.jpg" src="media/under.mp4"></video>
+          <h3>Contact from below</h3>
+          <p>A finger slides along the underside of a branch. The side view shows a slight change in the arm’s curvature.</p><p class="sr-only" id="under-description">A close-up shows one finger touching a branch from below. The side view shows a slight change in the line of disks along the arm.</p>
+        </article>
+<article class="contact">
+          <video id="canopy" aria-label="Reaching into the canopy" aria-describedby="canopy-description" playsinline controls muted preload="none" width="960" height="540" poster="media/canopy.jpg" src="media/canopy.mp4"></video>
+          <h3>Reaching into the canopy</h3>
+          <p>The arm curves as the aircraft approaches the branches and straightens as it backs away. Foliage obscures the point of contact.</p><p class="sr-only" id="canopy-description">The arm reaches up into the branches. In side view the line of spacer disks curves as the aircraft advances and straightens as it moves back.</p>
+        </article>
+<article class="contact">
+          <video id="plate-hold" aria-label="Contact with the plate" aria-describedby="plate-hold-description" playsinline controls muted preload="none" width="1280" height="720" poster="media/plate-hold.jpg" src="media/plate-hold.mp4"></video>
+          <h3>Contact with the plate</h3>
+          <p>The arm bends upward before the module touches the plate. Its curvature changes as the aircraft moves and the gripper opens.</p><p class="sr-only" id="plate-hold-description">The side view shows the arm bending upward. The inset looks up at the fingers opening beneath the plate.</p>
+        </article>
+<article class="contact">
+          <video id="plate-release" aria-label="Gripper withdrawal" aria-describedby="plate-release-description" playsinline controls muted preload="none" width="1280" height="720" poster="media/plate-release.jpg" src="media/plate-release.mp4"></video>
+          <h3>Gripper withdrawal</h3>
+          <p>The tip stays under the plate as the aircraft shifts. The module stays attached when the gripper pulls away.</p><p class="sr-only" id="plate-release-description">The gripper moves down from the overhead plate. A close-up from below shows the module still attached.</p>
+        </article></div>
+        <div class="speeds steps" role="group" aria-label="Playback speed">
+          <button type="button" data-speed="1" aria-pressed="true">1×</button>
+          <button type="button" data-speed="0.5" aria-pressed="false">0.5×</button>
+        </div>
+      </div>
+      <div class="playlist" role="group" aria-label="Contact clips">
+    <button type="button" data-contact="twig" aria-controls="twig" aria-pressed="true">
+      <img width="80" height="45" src="media/twig.jpg" alt="" loading="lazy">
+      <span>Passing a twig</span>
+      <svg aria-hidden="true"><use href="#play"/></svg>
+    </button>
+    <button type="button" data-contact="fork" aria-controls="fork" aria-pressed="false">
+      <img width="80" height="45" src="media/fork.jpg" alt="" loading="lazy">
+      <span>Sliding along a fork</span>
+      <svg aria-hidden="true"><use href="#play"/></svg>
+    </button>
+    <button type="button" data-contact="release" aria-controls="release" aria-pressed="false">
+      <img width="80" height="45" src="media/release.jpg" alt="" loading="lazy">
+      <span>Clearing the fork</span>
+      <svg aria-hidden="true"><use href="#play"/></svg>
+    </button>
+    <button type="button" data-contact="under" aria-controls="under" aria-pressed="false">
+      <img width="80" height="45" src="media/under.jpg" alt="" loading="lazy">
+      <span>Contact from below</span>
+      <svg aria-hidden="true"><use href="#play"/></svg>
+    </button>
+    <button type="button" data-contact="canopy" aria-controls="canopy" aria-pressed="false">
+      <img width="80" height="45" src="media/canopy.jpg" alt="" loading="lazy">
+      <span>Reaching into the canopy</span>
+      <svg aria-hidden="true"><use href="#play"/></svg>
+    </button>
+    <button type="button" data-contact="plate-hold" aria-controls="plate-hold" aria-pressed="false">
+      <img width="80" height="45" src="media/plate-hold.jpg" alt="" loading="lazy">
+      <span>Contact with the plate</span>
+      <svg aria-hidden="true"><use href="#play"/></svg>
+    </button>
+    <button type="button" data-contact="plate-release" aria-controls="plate-release" aria-pressed="false">
+      <img width="80" height="45" src="media/plate-release.jpg" alt="" loading="lazy">
+      <span>Gripper withdrawal</span>
+      <svg aria-hidden="true"><use href="#play"/></svg>
+    </button></div>
+    </div>
+    <p class="conditions">Camera views are approximately aligned in time. Contact forces were not measured.</p>
+  </section>
+</main>
+<p id="status" role="status"></p>
+<footer><div class="container">
+  <p>Adapted from <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a> by Eliahu Horwitz and <a href="https://nerfies.github.io/">Nerfies</a>.
+  Site design and controls under <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, excluding project media and data.</p>
+  <a href="#top">Back to top</a>
+</div></footer>
+</body>
+</html>
